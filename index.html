@@ -11,7 +11,7 @@
 <meta name="language" content="Italian">
 <meta name="geo.region" content="IT-BS">
 <meta name="geo.placename" content="Dello, Brescia">
-<link rel="canonical" href="https://raulcristea.it/">
+<link rel="canonical" href="https://xelazz.github.io/RaulWebDeveloper/">
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Raul Gabriel Cristea — Web Designer a Dello, Brescia">
@@ -33,7 +33,7 @@
   "name": "Raul Gabriel Cristea",
   "jobTitle": "Web Designer & Operatore Informatico",
   "description": "Operatore informatico con focus sulla grafica web. Realizzo siti WordPress su misura per piccole imprese della Bassa Bresciana.",
-  "url": "https://raulcristea.it/",
+  "url": "https://xelazz.github.io/RaulWebDeveloper/",
   "email": "mailto:cristear117@gmail.com",
   "telephone": "+393714728731",
   "address": {
@@ -48,7 +48,7 @@
     "@type": "EducationalOrganization",
     "name": "Scuola Bottega"
   },
-  "sameAs": []
+  "sameAs": ["https://github.com/xelazz"]
 }
 </script>
 
@@ -503,7 +503,7 @@ footer .logo-f{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;col
   <div class="pf-grid">
     <div class="pf-card">
       <div class="pf-img">
-        <div class="pf-img-placeholder">📷<br>Foto del progetto<br>in arrivo</div>
+        <img src="img/macelleria.jpg" alt="Pagina iniziale del sito realizzato per la macelleria" width="1264" height="790" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top">
       </div>
       <div class="pf-body">
         <div class="pf-tag">WordPress · CSS</div>
@@ -542,8 +542,7 @@ footer .logo-f{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;col
       </div>
     </div>
     <div class="ct-links">
-      <a href="#" target="_blank" class="ct-fb">LinkedIn →</a>
-      <a href="#" target="_blank" class="ct-fb">GitHub →</a>
+      <a href="https://github.com/xelazz" target="_blank" rel="noopener" class="ct-fb">GitHub →</a>
     </div>
   </div>
   <div class="contact-right">
@@ -561,8 +560,8 @@ footer .logo-f{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;col
         <label>Messaggio</label>
         <textarea id="f-msg" placeholder="Raccontami del tuo progetto..."></textarea>
       </div>
-      <button class="form-submit" onclick="inviaForm()">Invia messaggio →</button>
-      <div class="form-msg" id="form-msg">✓ Messaggio inviato! Ti rispondo presto.</div>
+      <button class="form-submit" onclick="inviaForm()">Prepara l'email →</button>
+      <div class="form-msg" id="form-msg" role="status">Si apre la tua email con il messaggio già scritto: controlla e premi Invia. Se non si apre nulla, scrivimi a <a href="mailto:cristear117@gmail.com" style="color:inherit">cristear117@gmail.com</a>.</div>
     </div>
   </div>
 </div>
@@ -571,7 +570,7 @@ footer .logo-f{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;col
 
 <footer>
   <span class="logo-f">RGC</span>
-  <span>© 2025 · Raul Gabriel Cristea</span>
+  <span>© 2026 · Raul Gabriel Cristea</span>
   <span>Dello (BS) · 371 472 8731</span>
 </footer>
 
@@ -590,11 +589,11 @@ function inviaForm(){
   const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if(!nome||!email||!msg){alert('Compila tutti i campi prima di inviare.');return;}
   if(!emailRegex.test(email)){alert('Inserisci un indirizzo email valido.');return;}
-  // Simulazione invio — collega a un servizio come Formspree o EmailJS
+  // Apre il programma di posta del visitatore con il messaggio già compilato
+  const oggetto='Richiesta dal sito da '+nome;
+  const testo=msg.replace(/\r?\n/g,'\r\n')+'\r\n\r\n'+nome+'\r\n'+email;
   document.getElementById('form-msg').style.display='block';
-  document.getElementById('f-nome').value='';
-  document.getElementById('f-email').value='';
-  document.getElementById('f-msg').value='';
+  location.href='mailto:cristear117@gmail.com?subject='+encodeURIComponent(oggetto)+'&body='+encodeURIComponent(testo);
 }
 
 /* MENU HAMBURGER MOBILE */
